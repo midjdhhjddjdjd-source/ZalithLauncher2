@@ -87,13 +87,13 @@ jobs:
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
 
-      - name: Native fingerprint parity test (host)
+      - name: Host tests (fingerprint parity, backup format)
         if: matrix.arch == 'all'
         run: |
           cargo build --release --manifest-path rust/fmhash/Cargo.toml
           chmod +x gradlew
           FMHASH_LIB="$PWD/rust/fmhash/target/release/libfmhash.so" \
-            ./gradlew ZalithLauncher:testDebugUnitTest --tests '*FmHashParityTest*'
+            ./gradlew ZalithLauncher:testDebugUnitTest --tests '*FmHashParityTest*' --tests '*BackupFormatTest*'
 
       - name: Build APK for ${{ matrix.arch }}
         run: |
